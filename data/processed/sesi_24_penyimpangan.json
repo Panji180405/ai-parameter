@@ -1,0 +1,47 @@
+{
+  "session_id": 24,
+  "session_mode": "window24h",
+  "session_hours": 24.0,
+  "gap_minutes": 30.0,
+  "total_titik": 51,
+  "total_titik_menyimpang": 4,
+  "total_rentang": 3,
+  "rentang_penyimpangan": [
+    {
+      "event_id": 1,
+      "mulai": "2026-06-05 09:33:22",
+      "selesai": "2026-06-05 09:34:25",
+      "jumlah_titik": 2,
+      "pm25_puncak": 36.0,
+      "pm10_puncak": 69.0,
+      "suhu_saat_puncak": 28.6,
+      "kelembaban_saat_puncak": 55.0,
+      "barometer_saat_puncak": 703.8,
+      "jenis_penyimpangan": "kenaikan_partikulat_lebih_cepat_dari_perubahan_sekitar"
+    },
+    {
+      "event_id": 2,
+      "mulai": "2026-06-05 09:56:45",
+      "selesai": "2026-06-05 09:56:45",
+      "jumlah_titik": 1,
+      "pm25_puncak": 20.0,
+      "pm10_puncak": 44.0,
+      "suhu_saat_puncak": 29.0,
+      "kelembaban_saat_puncak": 53.0,
+      "barometer_saat_puncak": 703.69,
+      "jenis_penyimpangan": "kenaikan_partikulat_lebih_cepat_dari_perubahan_sekitar"
+    },
+    {
+      "event_id": 3,
+      "mulai": "2026-06-05 10:15:07",
+      "selesai": "2026-06-05 10:15:07",
+      "jumlah_titik": 1,
+      "pm25_puncak": 25.0,
+      "pm10_puncak": 56.0,
+      "suhu_saat_puncak": 29.29,
+      "kelembaban_saat_puncak": 54.0,
+      "barometer_saat_puncak": 703.54,
+      "jenis_penyimpangan": "kenaikan_partikulat_lebih_cepat_dari_perubahan_sekitar"
+    }
+  ]
+}

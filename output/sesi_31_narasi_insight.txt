@@ -1,0 +1,16 @@
+RINGKASAN ANALISIS PARAMETER & PENYIMPANGAN — SESI 31
+==========================================================
+Rentang waktu : 2026-06-18 12:20:19 s.d. 2026-06-18 12:22:40 (0.0 jam, n=2)
+Mode sesi     : window24h (24 jam) | Batas jeda: 30 menit
+
+1. Pola Kebiasaan Sesi
+   - PM2.5 vs PM10 (Spearman): n/a
+   - Suhu vs Kelembaban (Spearman): n/a
+   - PM2.5 lag-1 (Spearman): n/a
+
+2. Temuan Penyimpangan
+   - Tidak ditemukan lonjakan/penyimpangan menonjol.
+
+3. Acuan Pembanding & Catatan
+   - Acuan 24 jam: PP No. 22 Tahun 2021 Lampiran VII (PM2.5 = 55 µg/m³, PM10 = 75 µg/m³).
+   - Informasi pendukung pemantauan berbasis sensor, bukan uji resmi laboratorium.

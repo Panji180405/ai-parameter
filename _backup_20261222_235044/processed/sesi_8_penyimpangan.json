@@ -1,0 +1,131 @@
+{
+  "session_id": 8,
+  "session_mode": "window24h",
+  "session_hours": 24.0,
+  "gap_minutes": 180.0,
+  "total_titik": 1046,
+  "total_titik_menyimpang": 61,
+  "total_rentang": 10,
+  "rentang_penyimpangan": [
+    {
+      "event_id": 1,
+      "mulai": "2026-04-23 16:52:03",
+      "selesai": "2026-04-23 16:54:09",
+      "jumlah_titik": 2,
+      "pm25_puncak": 35.0,
+      "pm10_puncak": 68.0,
+      "suhu_saat_puncak": 29.0,
+      "kelembaban_saat_puncak": 53.0,
+      "barometer_saat_puncak": 699.07,
+      "jenis_penyimpangan": "kenaikan_partikulat_lebih_cepat_dari_perubahan_sekitar"
+    },
+    {
+      "event_id": 2,
+      "mulai": "2026-04-23 19:49:08",
+      "selesai": "2026-04-23 19:52:32",
+      "jumlah_titik": 3,
+      "pm25_puncak": 37.0,
+      "pm10_puncak": 74.0,
+      "suhu_saat_puncak": 26.81,
+      "kelembaban_saat_puncak": 63.0,
+      "barometer_saat_puncak": 701.0,
+      "jenis_penyimpangan": "lonjakan_partikulat_di_luar_kebiasaan_sesi"
+    },
+    {
+      "event_id": 3,
+      "mulai": "2026-04-23 21:31:34",
+      "selesai": "2026-04-23 21:33:54",
+      "jumlah_titik": 2,
+      "pm25_puncak": 39.0,
+      "pm10_puncak": 78.0,
+      "suhu_saat_puncak": 26.02,
+      "kelembaban_saat_puncak": 64.0,
+      "barometer_saat_puncak": 701.69,
+      "jenis_penyimpangan": "kenaikan_partikulat_lebih_cepat_dari_perubahan_sekitar"
+    },
+    {
+      "event_id": 4,
+      "mulai": "2026-04-23 23:17:55",
+      "selesai": "2026-04-23 23:31:30",
+      "jumlah_titik": 9,
+      "pm25_puncak": 64.0,
+      "pm10_puncak": 124.0,
+      "suhu_saat_puncak": 25.62,
+      "kelembaban_saat_puncak": 65.0,
+      "barometer_saat_puncak": 701.52,
+      "jenis_penyimpangan": "lonjakan_partikulat_di_luar_kebiasaan_sesi"
+    },
+    {
+      "event_id": 5,
+      "mulai": "2026-04-24 01:10:55",
+      "selesai": "2026-04-24 01:24:16",
+      "jumlah_titik": 10,
+      "pm25_puncak": 53.0,
+      "pm10_puncak": 102.0,
+      "suhu_saat_puncak": 25.02,
+      "kelembaban_saat_puncak": 66.0,
+      "barometer_saat_puncak": 700.8,
+      "jenis_penyimpangan": "lonjakan_partikulat_di_luar_kebiasaan_sesi"
+    },
+    {
+      "event_id": 6,
+      "mulai": "2026-04-24 01:57:00",
+      "selesai": "2026-04-24 02:25:24",
+      "jumlah_titik": 23,
+      "pm25_puncak": 74.0,
+      "pm10_puncak": 147.0,
+      "suhu_saat_puncak": 25.22,
+      "kelembaban_saat_puncak": 64.0,
+      "barometer_saat_puncak": 700.45,
+      "jenis_penyimpangan": "lonjakan_partikulat_di_luar_kebiasaan_sesi + kenaikan_partikulat_lebih_cepat_dari_perubahan_sekitar"
+    },
+    {
+      "event_id": 7,
+      "mulai": "2026-04-24 07:07:14",
+      "selesai": "2026-04-24 07:10:24",
+      "jumlah_titik": 2,
+      "pm25_puncak": 36.0,
+      "pm10_puncak": 69.0,
+      "suhu_saat_puncak": 24.13,
+      "kelembaban_saat_puncak": 62.0,
+      "barometer_saat_puncak": 701.41,
+      "jenis_penyimpangan": "kenaikan_partikulat_lebih_cepat_dari_perubahan_sekitar"
+    },
+    {
+      "event_id": 8,
+      "mulai": "2026-04-24 07:16:57",
+      "selesai": "2026-04-24 07:19:03",
+      "jumlah_titik": 3,
+      "pm25_puncak": 36.0,
+      "pm10_puncak": 71.0,
+      "suhu_saat_puncak": 24.33,
+      "kelembaban_saat_puncak": 62.0,
+      "barometer_saat_puncak": 701.32,
+      "jenis_penyimpangan": "lonjakan_partikulat_di_luar_kebiasaan_sesi"
+    },
+    {
+      "event_id": 9,
+      "mulai": "2026-04-24 08:07:50",
+      "selesai": "2026-04-24 08:15:26",
+      "jumlah_titik": 6,
+      "pm25_puncak": 45.0,
+      "pm10_puncak": 88.0,
+      "suhu_saat_puncak": 25.82,
+      "kelembaban_saat_puncak": 60.0,
+      "barometer_saat_puncak": 701.55,
+      "jenis_penyimpangan": "lonjakan_partikulat_di_luar_kebiasaan_sesi"
+    },
+    {
+      "event_id": 10,
+      "mulai": "2026-04-24 08:49:23",
+      "selesai": "2026-04-24 08:49:23",
+      "jumlah_titik": 1,
+      "pm25_puncak": 25.0,
+      "pm10_puncak": 56.0,
+      "suhu_saat_puncak": 26.91,
+      "kelembaban_saat_puncak": 53.0,
+      "barometer_saat_puncak": 701.6,
+      "jenis_penyimpangan": "kenaikan_partikulat_lebih_cepat_dari_perubahan_sekitar"
+    }
+  ]
+}

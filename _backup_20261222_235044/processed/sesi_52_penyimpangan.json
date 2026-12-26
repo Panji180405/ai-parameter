@@ -1,0 +1,71 @@
+{
+  "session_id": 52,
+  "session_mode": "window24h",
+  "session_hours": 24.0,
+  "gap_minutes": 180.0,
+  "total_titik": 116,
+  "total_titik_menyimpang": 7,
+  "total_rentang": 5,
+  "rentang_penyimpangan": [
+    {
+      "event_id": 1,
+      "mulai": "2026-11-16 11:08:49",
+      "selesai": "2026-11-16 11:09:53",
+      "jumlah_titik": 2,
+      "pm25_puncak": 29.0,
+      "pm10_puncak": 63.0,
+      "suhu_saat_puncak": 32.87,
+      "kelembaban_saat_puncak": 44.0,
+      "barometer_saat_puncak": 702.76,
+      "jenis_penyimpangan": "kenaikan_partikulat_lebih_cepat_dari_perubahan_sekitar"
+    },
+    {
+      "event_id": 2,
+      "mulai": "2026-11-16 11:35:30",
+      "selesai": "2026-11-16 11:36:33",
+      "jumlah_titik": 2,
+      "pm25_puncak": 26.0,
+      "pm10_puncak": 57.0,
+      "suhu_saat_puncak": 32.97,
+      "kelembaban_saat_puncak": 43.0,
+      "barometer_saat_puncak": 702.46,
+      "jenis_penyimpangan": "lonjakan_partikulat_di_luar_kebiasaan_sesi"
+    },
+    {
+      "event_id": 3,
+      "mulai": "2026-11-16 12:03:57",
+      "selesai": "2026-11-16 12:03:57",
+      "jumlah_titik": 1,
+      "pm25_puncak": 28.0,
+      "pm10_puncak": 62.0,
+      "suhu_saat_puncak": 33.17,
+      "kelembaban_saat_puncak": 43.0,
+      "barometer_saat_puncak": 702.04,
+      "jenis_penyimpangan": "lonjakan_partikulat_di_luar_kebiasaan_sesi"
+    },
+    {
+      "event_id": 4,
+      "mulai": "2026-11-16 12:31:34",
+      "selesai": "2026-11-16 12:31:34",
+      "jumlah_titik": 1,
+      "pm25_puncak": 26.0,
+      "pm10_puncak": 57.0,
+      "suhu_saat_puncak": 32.37,
+      "kelembaban_saat_puncak": 44.0,
+      "barometer_saat_puncak": 701.7,
+      "jenis_penyimpangan": "lonjakan_partikulat_di_luar_kebiasaan_sesi"
+    },
+    {
+      "event_id": 5,
+      "mulai": "2026-11-16 12:45:18",
+      "selesai": "2026-11-16 12:45:18",
+      "jumlah_titik": 1,
+      "pm25_puncak": 32.0,
+      "pm10_puncak": 65.0,
+      "suhu_saat_puncak": 32.57,
+      "kelembaban_saat_puncak": 45.0,
+      "barometer_saat_puncak": 701.48,
+      "jenis_penyimpangan": "lonjakan_partikulat_di_luar_kebiasaan_sesi"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "session_id": 26,
+  "session_mode": "window24h",
+  "session_hours": 24.0,
+  "gap_minutes": 30.0,
+  "total_titik": 7,
+  "total_titik_menyimpang": 2,
+  "total_rentang": 1,
+  "rentang_penyimpangan": [
+    {
+      "event_id": 1,
+      "mulai": "2026-06-09 10:07:04",
+      "selesai": "2026-06-09 10:11:31",
+      "jumlah_titik": 2,
+      "pm25_puncak": 9.0,
+      "pm10_puncak": 20.0,
+      "suhu_saat_puncak": 32.87,
+      "kelembaban_saat_puncak": 35.0,
+      "barometer_saat_puncak": 692.32,
+      "jenis_penyimpangan": "lonjakan_partikulat_di_luar_kebiasaan_sesi"
+    }
+  ]
+}

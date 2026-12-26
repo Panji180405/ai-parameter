@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sesi 24 — Grafik Korelasi Interaktif</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.0.1/dist/chartjs-plugin-zoom.min.js"></script>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 20px; background: #f8fafc; color: #0f172a; }
+    .head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
+    .toolbar { display: flex; gap: 8px; flex-wrap: wrap; }
+    button { padding: 6px 12px; border: 1px solid #cbd5e1; background: #fff; border-radius: 6px; cursor: pointer; font-size: 13px; }
+    button:hover { background: #f1f5f9; }
+    .card { background: #fff; padding: 16px; border-radius: 10px; border: 1px solid #e2e8f0; margin-bottom: 14px; }
+    .hint { font-size: 12px; color: #475569; margin-top: 8px; }
+    pre { margin: 0; white-space: pre-wrap; font-size: 13px; line-height: 1.45; }
+    .events { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .badge { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; padding: 4px 8px; border-radius: 6px; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="head">
+    <div>
+      <h2 style="margin:0;">Sesi 24 — Analisis Korelasi & Penyimpangan (n=51 titik)</h2>
+      <div class="hint">Drag horizontal untuk geser (pan) • Scroll/pinch untuk zoom • Klik legenda untuk sembunyikan parameter</div>
+    </div>
+    <div class="toolbar">
+      <button onclick="chart.resetZoom()">Reset Zoom</button>
+      <button onclick="zoomWindow(24.0)">Fokus 24 Jam</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <canvas id="chartCanvas" height="115"></canvas>
+    <div class="events" id="eventBadges"></div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0;">Ringkasan & Narasi Insight</h3>
+    <pre>RINGKASAN ANALISIS PARAMETER &amp; PENYIMPANGAN — SESI 24
+==========================================================
+Rentang waktu : 2026-06-05 09:17:06 s.d. 2026-06-05 10:16:10 (1.0 jam, n=51)
+Mode sesi     : window24h (24 jam) | Batas jeda: 30 menit
+
+1. Pola Kebiasaan Sesi
+   - PM2.5 vs PM10 (Spearman): 0.984
+   - Suhu vs Kelembaban (Spearman): -0.887
+   - PM2.5 lag-1 (Spearman): 0.536
+
+2. Temuan Penyimpangan
+   - 3 rentang penyimpangan (total 4 titik).
+   - Event #1 (2026-06-05 09:33:22 s.d. 2026-06-05 09:34:25): PM2.5 36.0 µg/m³, PM10 69.0 µg/m³, Suhu 28.6°C, RH 55.0%, Baro 703.8.
+   - Event #3 (2026-06-05 10:15:07 s.d. 2026-06-05 10:15:07): PM2.5 25.0 µg/m³, PM10 56.0 µg/m³, Suhu 29.29°C, RH 54.0%, Baro 703.54.
+   - Event #2 (2026-06-05 09:56:45 s.d. 2026-06-05 09:56:45): PM2.5 20.0 µg/m³, PM10 44.0 µg/m³, Suhu 29.0°C, RH 53.0%, Baro 703.69.
+
+3. Acuan Pembanding &amp; Catatan
+   - Acuan 24 jam: PP No. 22 Tahun 2021 Lampiran VII (PM2.5 = 55 µg/m³, PM10 = 75 µg/m³).
+   - Informasi pendukung pemantauan berbasis sensor, bukan uji resmi laboratorium.</pre>
+  </div>
+
+  <script>
+    const labels = ["2026-06-05 09:17:06", "2026-06-05 09:18:09", "2026-06-05 09:19:12", "2026-06-05 09:21:33", "2026-06-05 09:22:36", "2026-06-05 09:23:39", "2026-06-05 09:24:42", "2026-06-05 09:25:46", "2026-06-05 09:26:49", "2026-06-05 09:27:52", "2026-06-05 09:28:55", "2026-06-05 09:29:58", "2026-06-05 09:32:19", "2026-06-05 09:33:22", "2026-06-05 09:34:25", "2026-06-05 09:35:28", "2026-06-05 09:36:31", "2026-06-05 09:37:34", "2026-06-05 09:38:38", "2026-06-05 09:39:41", "2026-06-05 09:40:44", "2026-06-05 09:41:47", "2026-06-05 09:42:50", "2026-06-05 09:45:10", "2026-06-05 09:46:14", "2026-06-05 09:47:17", "2026-06-05 09:48:20", "2026-06-05 09:49:23", "2026-06-05 09:50:26", "2026-06-05 09:51:29", "2026-06-05 09:52:32", "2026-06-05 09:53:36", "2026-06-05 09:54:39", "2026-06-05 09:55:42", "2026-06-05 09:56:45", "2026-06-05 09:57:48", "2026-06-05 09:58:51", "2026-06-05 10:01:12", "2026-06-05 10:02:15", "2026-06-05 10:04:35", "2026-06-05 10:05:38", "2026-06-05 10:06:42", "2026-06-05 10:07:45", "2026-06-05 10:08:48", "2026-06-05 10:09:51", "2026-06-05 10:10:54", "2026-06-05 10:11:57", "2026-06-05 10:13:00", "2026-06-05 10:14:04", "2026-06-05 10:15:07", "2026-06-05 10:16:10"];
+    const s = {"pm25": [25.0, 25.0, 24.0, 24.0, 25.0, 26.0, 29.0, 24.0, 27.0, 26.0, 26.0, 25.0, 29.0, 36.0, 26.0, 22.0, 22.0, 24.0, 23.0, 22.0, 22.0, 20.0, 24.0, 18.0, 18.0, 21.0, 21.0, 20.0, 19.0, 24.0, 23.0, 24.0, 23.0, 28.0, 20.0, 21.0, 22.0, 24.0, 23.0, 21.0, 18.0, 22.0, 26.0, 26.0, 21.0, 19.0, 21.0, 18.0, 17.0, 25.0, 23.0], "pm10": [54.0, 54.0, 51.0, 50.0, 57.0, 58.0, 60.0, 52.0, 61.0, 56.0, 57.0, 55.0, 62.0, 69.0, 58.0, 47.0, 48.0, 53.0, 48.0, 44.0, 47.0, 44.0, 55.0, 39.0, 40.0, 46.0, 43.0, 43.0, 41.0, 54.0, 50.0, 53.0, 49.0, 62.0, 44.0, 44.0, 46.0, 51.0, 48.0, 43.0, 41.0, 45.0, 58.0, 58.0, 43.0, 40.0, 45.0, 40.0, 38.0, 56.0, 50.0], "suhu": [28.4, 28.4, 28.4, 28.4, 28.5, 28.5, 28.5, 28.5, 28.5, 28.5, 28.5, 28.5, 28.6, 28.6, 28.6, 28.6, 28.5, 28.6, 28.6, 28.6, 28.6, 28.6, 28.6, 28.7, 28.7, 28.6, 28.7, 28.7, 28.8, 28.8, 28.9, 28.9, 29.0, 29.0, 29.0, 29.0, 29.0, 28.9, 29.0, 29.0, 29.0, 29.09, 29.09, 29.19, 29.19, 29.19, 29.19, 29.29, 29.29, 29.29, 29.39], "kelembaban": [56.0, 56.0, 56.0, 56.0, 55.0, 55.0, 55.0, 55.0, 55.0, 55.0, 55.0, 55.0, 55.0, 55.0, 55.0, 54.0, 55.0, 55.0, 54.0, 55.0, 54.0, 54.0, 54.0, 54.0, 54.0, 55.0, 54.0, 54.0, 54.0, 54.0, 54.0, 54.0, 53.0, 54.0, 53.0, 53.0, 53.0, 54.0, 54.0, 54.0, 53.0, 53.0, 54.0, 54.0, 53.0, 53.0, 53.0, 53.0, 53.0, 54.0, 53.0], "barometer": [703.84, 703.88, 703.87, 703.87, 703.88, 703.85, 703.87, 703.85, 703.85, 703.84, 703.84, 703.81, 703.78, 703.8, 703.78, 703.77, 703.77, 703.78, 703.8, 703.79, 703.8, 703.8, 703.81, 703.79, 703.79, 703.81, 703.78, 703.78, 703.77, 703.79, 703.75, 703.76, 703.72, 703.75, 703.69, 703.69, 703.67, 703.61, 703.6, 703.6, 703.57, 703.55, 703.58, 703.6, 703.6, 703.58, 703.57, 703.57, 703.53, 703.54, 703.52]};
+    const boxes = [{"mulai": "2026-06-05 09:33:22", "selesai": "2026-06-05 09:34:25", "event_id": 1, "pm25_puncak": 36.0}, {"mulai": "2026-06-05 09:56:45", "selesai": "2026-06-05 09:56:45", "event_id": 2, "pm25_puncak": 20.0}, {"mulai": "2026-06-05 10:15:07", "selesai": "2026-06-05 10:15:07", "event_id": 3, "pm25_puncak": 25.0}];
+
+    const shadingPlugin = {
+      id: 'shadingPlugin',
+      beforeDatasetsDraw(chart) {
+        const { ctx, chartArea, scales } = chart;
+        if (!chartArea || !scales.x) return;
+        ctx.save();
+        for (const b of boxes) {
+          const x0 = scales.x.getPixelForValue(b.mulai);
+          const x1 = scales.x.getPixelForValue(b.selesai);
+          if (Number.isFinite(x0) && Number.isFinite(x1)) {
+            ctx.fillStyle = 'rgba(254, 202, 202, 0.40)';
+            const left = Math.max(chartArea.left, Math.min(x0, x1));
+            const width = Math.min(chartArea.right, Math.max(x0, x1)) - left;
+            if (width > 0) {
+              ctx.fillRect(left, chartArea.top, width, chartArea.bottom - chartArea.top);
+            }
+          }
+        }
+        ctx.restore();
+      }
+    };
+
+    const chart = new Chart(document.getElementById('chartCanvas'), {
+      type: 'line',
+      data: {
+        labels,
+        datasets: [
+          { label: 'PM2.5 (µg/m³)', data: s.pm25, yAxisID: 'yPm', borderColor: '#dc2626', borderWidth: 1.8, pointRadius: 0, tension: 0.15 },
+          { label: 'PM10 (µg/m³)', data: s.pm10, yAxisID: 'yPm', borderColor: '#ea580c', borderWidth: 1.4, pointRadius: 0, tension: 0.15 },
+          { label: 'Suhu (°C)', data: s.suhu, yAxisID: 'yEnv', borderColor: '#d97706', borderWidth: 1.4, borderDash: [5, 4], pointRadius: 0 },
+          { label: 'Kelembaban (%RH)', data: s.kelembaban, yAxisID: 'yEnv', borderColor: '#0284c7', borderWidth: 1.4, borderDash: [2, 3], pointRadius: 0 },
+          { label: 'Barometer', data: s.barometer, yAxisID: 'yBaro', borderColor: '#4f46e5', borderWidth: 1.3, pointRadius: 0 }
+        ]
+      },
+      options: {
+        animation: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          zoom: {
+            pan: { enabled: true, mode: 'x' },
+            zoom: { wheel: { enabled: true }, pinch: { enabled: true }, mode: 'x' }
+          }
+        },
+        scales: {
+          yPm: { type: 'linear', position: 'left', title: { display: true, text: 'PM (µg/m³)' } },
+          yEnv: { type: 'linear', position: 'right', grid: { drawOnChartArea: false }, title: { display: true, text: '°C / %RH' } },
+          yBaro: { type: 'linear', position: 'right', display: false, grid: { drawOnChartArea: false } }
+        }
+      },
+      plugins: [shadingPlugin]
+    });
+
+    function zoomWindow(hours) {
+      if (!labels.length) return;
+      const startIdx = 0;
+      const t0 = new Date(labels[0].replace(' ', 'T')).getTime();
+      const targetEnd = t0 + hours * 3600 * 1000;
+      let endIdx = labels.length - 1;
+      for (let i = 0; i < labels.length; i++) {
+        const ti = new Date(labels[i].replace(' ', 'T')).getTime();
+        if (ti >= targetEnd) { endIdx = i; break; }
+      }
+      chart.zoomScale('x', { min: labels[startIdx], max: labels[endIdx] });
+    }
+
+    const badgeWrap = document.getElementById('eventBadges');
+    for (const b of boxes.slice(0, 8)) {
+      const el = document.createElement('span');
+      el.className = 'badge';
+      el.textContent = `Event #${b.event_id ?? '-'}: ${b.mulai} s.d. ${b.selesai} (PM2.5 puncak: ${b.pm25_puncak ?? '-'})`;
+      badgeWrap.appendChild(el);
+    }
+  </script>
+</body>
+</html>

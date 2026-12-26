@@ -1,0 +1,88 @@
+{
+  "session_id": 24,
+  "session_mode": "window24h",
+  "session_hours": 24.0,
+  "gap_minutes": 180.0,
+  "jumlah_baris": 30,
+  "waktu_mulai": "2026-06-11 08:24:05",
+  "waktu_akhir": "2026-06-11 08:54:40",
+  "pola_kebiasaan": {
+    "pm25_vs_pm10_spearman": 0.772,
+    "suhu_vs_kelembaban_spearman": -0.967,
+    "pm25_vs_lag1_spearman": 0.005,
+    "pm25_median": 27.0,
+    "pm10_median": 59.5,
+    "suhu_median": 34.71,
+    "kelembaban_median": 37.5
+  },
+  "pearson": {
+    "suhu": {
+      "pm25": 0.0702,
+      "pm10": 0.2139
+    },
+    "kelembaban": {
+      "pm25": -0.0512,
+      "pm10": -0.1623
+    },
+    "barometer": {
+      "pm25": 0.005,
+      "pm10": -0.1101
+    },
+    "tvoc": {
+      "pm25": NaN,
+      "pm10": NaN
+    }
+  },
+  "spearman": {
+    "suhu": {
+      "pm25": 0.0583,
+      "pm10": 0.1769
+    },
+    "kelembaban": {
+      "pm25": -0.0642,
+      "pm10": -0.1611
+    },
+    "barometer": {
+      "pm25": -0.0637,
+      "pm10": -0.0725
+    },
+    "tvoc": {
+      "pm25": NaN,
+      "pm10": NaN
+    }
+  },
+  "lag_pearson": {
+    "pm25_lag1": {
+      "pm25": -0.002,
+      "pm10": -0.0343
+    },
+    "pm25_lag5": {
+      "pm25": -0.0694,
+      "pm10": -0.0292
+    },
+    "pm25_lag15": {
+      "pm25": -0.1225,
+      "pm10": -0.3422
+    },
+    "pm25_lag30": {
+      "pm25": NaN,
+      "pm10": NaN
+    },
+    "pm10_lag1": {
+      "pm25": -0.059,
+      "pm10": 0.0308
+    },
+    "pm10_lag5": {
+      "pm25": 0.066,
+      "pm10": 0.1549
+    },
+    "pm10_lag15": {
+      "pm25": -0.2479,
+      "pm10": -0.2333
+    },
+    "pm10_lag30": {
+      "pm25": NaN,
+      "pm10": NaN
+    }
+  }
+}

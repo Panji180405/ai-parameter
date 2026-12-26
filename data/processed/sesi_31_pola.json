@@ -1,0 +1,21 @@
+{
+  "session_id": 31,
+  "session_mode": "window24h",
+  "session_hours": 24.0,
+  "gap_minutes": 30.0,
+  "jumlah_baris": 2,
+  "waktu_mulai": "2026-06-18 12:20:19",
+  "waktu_akhir": "2026-06-18 12:22:40",
+  "pola_kebiasaan": {
+    "pm25_vs_pm10_spearman": null,
+    "suhu_vs_kelembaban_spearman": null,
+    "pm25_vs_lag1_spearman": null,
+    "pm25_median": 16.5,
+    "pm10_median": 36.5,
+    "suhu_median": 36.2,
+    "kelembaban_median": 33.0
+  },
+  "pearson": {},
+  "spearman": {},
+  "lag_pearson": {}
+}

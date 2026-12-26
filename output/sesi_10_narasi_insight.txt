@@ -1,0 +1,19 @@
+RINGKASAN ANALISIS PARAMETER & PENYIMPANGAN — SESI 10
+==========================================================
+Rentang waktu : 2026-04-23 10:04:03 s.d. 2026-04-24 09:49:29 (23.8 jam, n=1046)
+Mode sesi     : window24h (24 jam) | Batas jeda: 30 menit
+
+1. Pola Kebiasaan Sesi
+   - PM2.5 vs PM10 (Spearman): 0.993
+   - Suhu vs Kelembaban (Spearman): -0.804
+   - PM2.5 lag-1 (Spearman): 0.963
+
+2. Temuan Penyimpangan
+   - 10 rentang penyimpangan (total 61 titik).
+   - Event #6 (2026-04-24 01:57:00 s.d. 2026-04-24 02:25:24): PM2.5 74.0 µg/m³, PM10 147.0 µg/m³, Suhu 25.22°C, RH 64.0%, Baro 700.45.
+   - Event #4 (2026-04-23 23:17:55 s.d. 2026-04-23 23:31:30): PM2.5 64.0 µg/m³, PM10 124.0 µg/m³, Suhu 25.62°C, RH 65.0%, Baro 701.52.
+   - Event #5 (2026-04-24 01:10:55 s.d. 2026-04-24 01:24:16): PM2.5 53.0 µg/m³, PM10 102.0 µg/m³, Suhu 25.02°C, RH 66.0%, Baro 700.8.
+
+3. Acuan Pembanding & Catatan
+   - Acuan 24 jam: PP No. 22 Tahun 2021 Lampiran VII (PM2.5 = 55 µg/m³, PM10 = 75 µg/m³).
+   - Informasi pendukung pemantauan berbasis sensor, bukan uji resmi laboratorium.
